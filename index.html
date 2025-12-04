@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring IOT Firebase</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .card { border: 1px solid #ddd; padding: 20px; display: inline-block; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        #nilaiSuhu { font-size: 50px; color: #d32f2f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Monitoring Suhu IOT</h1>
+        <p>Data Realtime dari Firebase:</p>
+        <div id="nilaiSuhu">Loading...</div>
+    </div>
+
+    <script type="module">
+      // Import fungsi yang dibutuhkan dari SDK
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js";
+      import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-database.js";
+
+      // --- TEMPELKAN KONFIGURASI FIREBASE DARI LANGKAH 1 DISINI ---
+      const firebaseConfig = {
+        const firebaseConfig = {
+            apiKey: "AIzaSyA8K0MxfhEX48HFgGTcMPV-ZSizyYO0UoA",
+            authDomain: "iot-juan.firebaseapp.com",
+            databaseURL: "https://iot-juan-default-rtdb.firebaseio.com",
+            projectId: "iot-juan",
+            storageBucket: "iot-juan.firebasestorage.app",
+            messagingSenderId: "182576778024",
+            appId: "1:182576778024:web:1a856ac7dc277fe53d1e1d",
+            measurementId: "G-LLNY99L8JX"
+};
+      };
+      // -----------------------------------------------------------
+
+      // Inisialisasi Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Baca data dari path '/sensor/suhu' (sesuai kode Arduino)
+      const suhuRef = ref(db, 'sensor/suhu');
+      
+      onValue(suhuRef, (snapshot) => {
+        const data = snapshot.val();
+        document.getElementById("nilaiSuhu").innerText = data; // Tampilkan di layar
+      });
+    </script>
+
+</body>
+</html>
